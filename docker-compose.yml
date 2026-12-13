@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000" # loopback only
+    env_file: .env
+    volumes:
+      - .:/app # db.sqlite3 and media/ persist on host
