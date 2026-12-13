@@ -6,6 +6,7 @@ Simple blog: public post list and detail pages, posts written in the Django admi
 - Post list (newest first) and detail pages
 - Admin authoring with CKEditor 5, including inline image upload
 - Featured image per post
+- Categories: one per post, with a `/category/<slug>/` page and links on list/detail pages
 - Auto-generated unique slugs
 
 ## Run with Docker

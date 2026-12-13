@@ -49,6 +49,9 @@
         .post-title a:hover {
             text-decoration: underline;
         }
+        .categories { margin: 20px 0 0; }
+        .categories a { margin-right: 12px; color: #333; }
+        .post-category { font-size: 14px; color: #888; }
         .post-description {
             font-size: 16px;
             color: #666;
@@ -57,9 +60,13 @@
 </head>
 <body>
     <div class="header">
-        <h1>Blog Post List</h1>
+        <h1>{% if category %}{{ category.name }}{% else %}Blog Post List{% endif %}</h1>
     </div>
     <div class="container">
+        <nav class="categories">
+            <a href="{% url 'post_list' %}">All</a>
+            {% for c in categories %}<a href="{% url 'category_detail' c.slug %}">{{ c.name }}</a>{% endfor %}
+        </nav>
         <ul>
             {% for post in posts %}
                 <li class="post-item">
@@ -72,6 +79,7 @@
                         <h2 class="post-title">
                             <a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a>
                         </h2>
+                        {% if post.category %}<p class="post-category"><a href="{% url 'category_detail' post.category.slug %}">{{ post.category.name }}</a></p>{% endif %}
                         <p class="post-description">{{ post.description }}</p>
                     </div>
                 </li>

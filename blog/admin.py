@@ -1,7 +1,14 @@
 from django.contrib import admin
+from .models import Category, Post
 
-# Register your models here.
-from django.contrib import admin
-from .models import Post
 
-admin.site.register(Post)
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    search_fields = ["name"]
+
+
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_display = ["title", "category", "created_at"]
+    list_filter = ["category"]
+    search_fields = ["title"]
